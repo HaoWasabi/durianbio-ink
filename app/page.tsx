@@ -83,7 +83,7 @@ export default function Page() {
         <div className="gallery-grid">
           {gallery.map((image, index) => (
             <figure className={`gallery-card gallery-card-${index + 1}`} key={image.src}>
-              <div className="gallery-image-wrap"><img src={image.src} alt={image.alt} loading={index === 0 ? 'eager' : 'lazy'} /></div>
+              <div className="gallery-image-wrap"><img src={image.src} alt={image.alt} loading="eager" decoding="async" referrerPolicy="no-referrer" width={index === 2 ? 1678 : 2752} height={index === 2 ? 937 : 1536} /></div>
               <figcaption><span>{image.label}</span><strong>{image.title}</strong></figcaption>
             </figure>
           ))}
