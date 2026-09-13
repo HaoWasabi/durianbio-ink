@@ -60,7 +60,7 @@ export default function Page() {
           <p className="hero-lead">Một sáng kiến tuần hoàn biến phế phẩm sầu riêng thành mực sinh học bản địa — cho nghệ thuật, cho cộng đồng, cho một tương lai nhẹ hơn với Trái Đất.</p>
           <div className="hero-actions">
             <a className="button button-dark" href="#story">Khám phá dự án <span>↓</span></a>
-            <a className="text-link" href="#contact">Xem hồ sơ dự án <span>↗</span></a>
+            <a className="text-link" href="https://drive.google.com/file/d/1052R2gzf0i8Bjq_vCMnU9ZDjjLCTvNOb/view?usp=sharing">Xem hồ sơ dự án <span>↗</span></a>
           </div>
         </div>
         <div className="hero-art" aria-label="Minh họa vòng tuần hoàn vỏ sầu riêng thành mực">
