@@ -9,6 +9,27 @@ const stages = [
   { number: '04', title: 'Thử nghiệm', text: 'Kiểm tra độ bám, độ bền màu và độ an toàn trước khi đưa vào sử dụng.' },
 ]
 
+const gallery = [
+  {
+    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Greenminds_DurianBio-ink_03.png-TyjFLrbFEMU4eQDIA5uzuhXe5E7uh0.jpeg',
+    alt: 'Mô hình chuỗi giá trị từ chợ sầu riêng đến phòng thí nghiệm và lớp học thư pháp',
+    title: 'Một chuỗi giá trị mới',
+    label: 'Toàn cảnh dự án',
+  },
+  {
+    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Greenminds_DurianBio-ink_01.png-04kcxFWn5s7Br4FHtQjjoEbceWQ503.jpeg',
+    alt: 'Chai mực sinh học Greenminds bọc giấy kraft trong xưởng sáng tạo',
+    title: 'Vật liệu có câu chuyện',
+    label: 'Sản phẩm thử nghiệm',
+  },
+  {
+    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Greenminds_DurianBio-ink_02-Yk0zCZ1Pa1hz4ykOkzw0KvEm7ydpXd.png',
+    alt: 'Tác phẩm thư pháp Nét Xanh Đất Việt được viết bằng mực sầu riêng',
+    title: 'Nét xanh đất Việt',
+    label: 'Ứng dụng nghệ thuật',
+  },
+]
+
 export default function Page() {
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -23,6 +44,7 @@ export default function Page() {
           <span /><span /><span />
         </button>
         <div className={`nav-links ${menuOpen ? 'is-open' : ''}`}>
+          <a href="#gallery" onClick={() => setMenuOpen(false)}>Hình ảnh</a>
           <a href="#story" onClick={() => setMenuOpen(false)}>Câu chuyện</a>
           <a href="#process" onClick={() => setMenuOpen(false)}>Quy trình</a>
           <a href="#impact" onClick={() => setMenuOpen(false)}>Tác động</a>
@@ -50,6 +72,21 @@ export default function Page() {
           <div className="ink-bottle"><div className="bottle-neck" /><div className="bottle-cap" /><div className="bottle-label">BIO<br /><small>INK</small></div></div>
           <span className="art-caption">TỪ PHẾ PHẨM<br /><strong>THÀNH GIÁ TRỊ</strong></span>
           <span className="art-number">01 / 04</span>
+        </div>
+      </section>
+
+      <section className="gallery-section" id="gallery">
+        <div className="section-heading gallery-heading">
+          <div><div className="section-kicker">Hình ảnh dự án</div><h2>Nhìn thấy<br /><em>vòng tuần hoàn.</em></h2></div>
+          <p>Từ nguyên liệu bản địa đến sản phẩm thủ công, mỗi khung hình ghi lại một bước chuyển hóa của Durian Bio-Ink.</p>
+        </div>
+        <div className="gallery-grid">
+          {gallery.map((image, index) => (
+            <figure className={`gallery-card gallery-card-${index + 1}`} key={image.src}>
+              <div className="gallery-image-wrap"><img src={image.src} alt={image.alt} loading={index === 0 ? 'eager' : 'lazy'} /></div>
+              <figcaption><span>{image.label}</span><strong>{image.title}</strong></figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 
